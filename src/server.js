@@ -1,5 +1,14 @@
-#!/usr/bin/env node
 
+/**
+ * Server Entry Point
+ *
+ * Responsibilities:
+ * - Load environment variables
+ * - Connect to database
+ * - Start HTTP server
+ * - Handle graceful shutdown
+ * - Manage process-level errors
+ */
 require('dotenv').config();
 
 const app = require('./app');
@@ -9,36 +18,28 @@ const { connectDB, disconnectDB } = require('./config/database');
 
 const PORT = config.port || 5000;
 const HOST = '0.0.0.0';
+
 let server;
 let isShuttingDown = false;
 
-/**
- * Start Server Properly (WAIT for DB)
- */
+
 const startServer = async () => {
   try {
     await connectDB();
   } catch (error) {
-    logger.error(`❌ Database startup failed: ${error.message}`);
+    logger.error(`Database startup failed: ${error.message}`);
     process.exit(1);
   }
 
   try {
     server = app.listen(PORT, HOST, () => {
-      logger.success(`
-╔════════════════════════════════════════════════════════╗
-║   💰 Finance Dashboard Backend API                    ║
-║   Started successfully                                ║
-╚════════════════════════════════════════════════════════╝
-      `);
       logger.info(`Server running on http://localhost:${PORT}`);
       logger.info(`Environment: ${config.nodeEnv}`);
-      logger.info(`Rate limiting: ${config.enableRateLimit ? 'Enabled' : 'Disabled'}`);
+      logger.info(
+        `Rate limiting: ${config.enableRateLimit ? 'Enabled' : 'Disabled'}`
+      );
     });
 
-    /**
-     * Handle server errors
-     */
     server.on('error', (error) => {
       if (error.code === 'EADDRINUSE') {
         logger.error(`Port ${PORT} is already in use`);
@@ -50,27 +51,22 @@ const startServer = async () => {
 
     server.timeout = 300000;
   } catch (error) {
-    logger.error(`❌ Failed to start HTTP server: ${error.message}`);
+    logger.error(`Failed to start HTTP server: ${error.message}`);
     process.exit(1);
   }
 };
 
 const gracefulShutdown = async (signal, exitCode = 0) => {
-  if (isShuttingDown) {
-    return;
-  }
+  if (isShuttingDown) return;
 
   isShuttingDown = true;
-  logger.warn(`${signal} received, shutting down gracefully...`);
+  logger.warn(`${signal} received. Shutting down gracefully...`);
 
   try {
     if (server) {
       await new Promise((resolve, reject) => {
         server.close((error) => {
-          if (error) {
-            reject(error);
-            return;
-          }
+          if (error) return reject(error);
           resolve();
         });
       });
@@ -78,6 +74,7 @@ const gracefulShutdown = async (signal, exitCode = 0) => {
     }
 
     await disconnectDB();
+
     process.exit(exitCode);
   } catch (error) {
     logger.error(`Error during shutdown: ${error.message}`);
@@ -85,24 +82,16 @@ const gracefulShutdown = async (signal, exitCode = 0) => {
   }
 };
 
-process.on('SIGINT', () => {
-  gracefulShutdown('SIGINT', 0);
-});
+process.on('SIGINT', () => gracefulShutdown('SIGINT', 0));
+process.on('SIGTERM', () => gracefulShutdown('SIGTERM', 0));
 
-process.on('SIGTERM', () => {
-  gracefulShutdown('SIGTERM', 0);
-});
-
-/**
- * Global Error Handling
- */
 process.on('unhandledRejection', (reason) => {
-  logger.error('Unhandled Rejection:', reason);
+  logger.error('Unhandled rejection:', reason);
   gracefulShutdown('unhandledRejection', 1);
 });
 
 process.on('uncaughtException', (error) => {
-  logger.error(`Uncaught Exception: ${error.message}`);
+  logger.error(`Uncaught exception: ${error.message}`);
   gracefulShutdown('uncaughtException', 1);
 });
 
