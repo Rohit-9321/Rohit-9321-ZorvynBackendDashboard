@@ -1,13 +1,11 @@
 # Project Version 2
 
 ## 1. Document Purpose
-This document is a detailed  report for the backend API manages financial records. It captures:
+This document is a detailed report for the backend API that manages financial records. It captures:
 - What was built across authentication, users, transactions, and dashboard modules
 - API design, validation, RBAC rules, and error handling behavior
 - Test coverage and quality status
 - Task-level implementation timeline and effort estimate
-
-Date: 2026-04-05
 
 ## 2. Backend Summary
 The backend is a Node.js + Express + MongoDB API with the following core capabilities:
@@ -43,8 +41,13 @@ The backend is a Node.js + Express + MongoDB API with the following core capabil
 
 ## 5. API Details (Complete)
 
-### 5.1 Health Endpoint
-- GET /api/health
+### 5.1 Base and Health Endpoints
+1) GET /
+- Purpose: friendly base endpoint for deployment URL checks
+- Auth: Public
+- Response: API running message, health path, and top-level API endpoint groups
+
+2) GET /api/health
 - Purpose: service readiness and status check
 - Auth: Public
 - Rate limit: lightweight limiter (50 requests / 15 minutes)
@@ -304,31 +307,7 @@ Dashboard:
 - 6/6 test suites passing
 - 93/93 tests passing
 
-
-## 12. Production Readiness Notes
-- API contract is stable and test-verified
-- RBAC enforcement and token handling are covered by automated tests
-- Error payload consistency is in place
-- Rate limiting is active and testable
-- Recommended next step: add coverage report threshold gating in CI for 90%+ enforcement
-
-## 13. Final Status
-Version 2 backend is complete for the current scope with:
-- Fully implemented API modules
-- Robust validation/security/error handling
-- Comprehensive automated tests passing
-- Consistent response design and documented behavior
-
-## 14. Maintenance Update (2026-04-05)
-- Removed confirmed-unused internal code to reduce maintenance overhead:
-  - `checkEmailExists` from `userService`
-  - `success` helper from `response.utils`
-  - `querySchemas` from `validationService`
-  - `decodeToken` from `jwt.utils`
-- No API contract changes.
-- Full regression suite re-run after cleanup: 6/6 suites and 93/93 tests passing.
-
-## 15. Backend File Structure
+## 10. Backend File Structure
 ```text
 Backend/
 ├── src/
