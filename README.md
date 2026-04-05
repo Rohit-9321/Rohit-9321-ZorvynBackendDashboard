@@ -304,30 +304,6 @@ Dashboard:
 - 6/6 test suites passing
 - 93/93 tests passing
 
-
-## 12. Production Readiness Notes
-- API contract is stable and test-verified
-- RBAC enforcement and token handling are covered by automated tests
-- Error payload consistency is in place
-- Rate limiting is active and testable
-- Recommended next step: add coverage report threshold gating in CI for 90%+ enforcement
-
-## 13. Final Status
-Version 2 backend is complete for the current scope with:
-- Fully implemented API modules
-- Robust validation/security/error handling
-- Comprehensive automated tests passing
-- Consistent response design and documented behavior
-
-## 14. Maintenance Update (2026-04-05)
-- Removed confirmed-unused internal code to reduce maintenance overhead:
-  - `checkEmailExists` from `userService`
-  - `success` helper from `response.utils`
-  - `querySchemas` from `validationService`
-  - `decodeToken` from `jwt.utils`
-- No API contract changes.
-- Full regression suite re-run after cleanup: 6/6 suites and 93/93 tests passing.
-
 ## 15. Backend File Structure
 ```text
 Backend/
