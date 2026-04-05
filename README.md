@@ -1,5 +1,3 @@
-# Project Version 2
-
 ## 1. Document Purpose
 This document is a detailed  report for the backend API manages financial records. It captures:
 - What was built across authentication, users, transactions, and dashboard modules
@@ -304,7 +302,7 @@ Dashboard:
 - 6/6 test suites passing
 - 93/93 tests passing
 
-## 15. Backend File Structure
+## 10. Backend File Structure
 ```text
 Backend/
 ├── src/
