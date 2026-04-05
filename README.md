@@ -1,5 +1,3 @@
-# Project Version 2
-
 ## 1. Document Purpose
 This document is a detailed report for the backend API that manages financial records. It captures:
 - What was built across authentication, users, transactions, and dashboard modules
